@@ -1,4 +1,6 @@
 工程Quickstart8_EntityFrameworkStorage是在IdentityServer/IdentityServer4.Samples的 Quickstarts/8_EntityFrameworkStorage基础上修改而来。
+
+
 增加功能：
 一、添加角色控制api访问：
 	1、接口资源增加角色控制：		   项目Api 控制器IdentityController：修改[Authorize]为[Authorize(Roles ="admin")]
