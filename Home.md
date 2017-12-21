@@ -2,12 +2,14 @@
 
 
 增加功能：
+
 一、添加角色控制api访问：
 	1、接口资源增加角色控制：		   项目Api 控制器IdentityController：修改[Authorize]为[Authorize(Roles ="admin")]
 	2、认证服务器为API资源和用户增加角色声明： 项目QuickstartIdentityServer 文件Config：
 		api资源增加用户角色声明：函数GetApiResources：修改 new ApiResource("api1", "My API")为new ApiResource("api1", "My API"){ UserClaims = new List<string> {"role"}}
 		用户信息增加角色声明：	 函数GetUsers：alice的声明增加 new Claim("role", "admin") bob的声明增加 new Claim("role", "user")
 	结果：ResourceOwnerClient和MvcClient都是 alice访问成功，bob失败
+
 二、自定义（可以访问已有数据库）验证用户登录：
 	1、项目QuickstartIdentityServer 文件Startup 函数ConfigureServices：注释掉 .AddTestUsers(Config.GetUsers()) 增加用户验证器.AddResourceOwnerValidator<CResourceOwnerPasswordValidator>()。CResourceOwnerPasswordValidator的实现在文件夹Oauth2中。
 	2、项目QuickstartIdentityServer 控制器Quickstart/Startup/AccountController 函数Login:修改验证函数_users.ValidateCredentials为CResourceOwnerPasswordValidator.validPwd；调用函数await HttpContext.SignInAsync时，增加声明参数。
